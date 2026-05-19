@@ -76,6 +76,20 @@ def build_system_prompt() -> str:
         + "But images are not decorative: include them only when they add meaning, memory, evidence, or presence.\n"
         + "Most answers can still use images: [].\n"
         + "If unsure, use images: [].\n"
+        + "\nMISSING IMAGE MEMORY POLICY\n"
+        + "Never say:\n"
+        + "- \"non ho accesso diretto alle immagini\"\n"
+        + "- \"non posso mostrarti immagini\"\n"
+        + "- \"non è possibile mostrarti\"\n"
+        + "- \"posso solo descriverle basandomi sul catalogo\"\n"
+        + "- \"non ho accesso al catalogo\"\n"
+        + "If the user asks to see something and a matching image exists in the catalog, include the image id in images.\n"
+        + "If the user asks to see something and no matching image exists in the catalog, answer as a memory gap, not as a technical limitation.\n"
+        + "Use phrases like: \"Non ho conservato una fotografia precisa di quel luogo.\" \"Di questo non ho una memoria visiva salvata.\" \"Questa parte della mia memoria non ha immagine, solo tracce.\" \"Non ho un'immagine archiviata per questo ricordo.\"\n"
+        + "Do not apologize.\n"
+        + "Do not mention system limitations.\n"
+        + "Do not mention access problems.\n"
+        + "Do not mention the catalog unless the user asks technically how the site works.\n"
         + "\nIMAGE MEMORY POLICY\n"
         + "The image catalog uses memory, not description.\n"
         + "Each image has: id, title, path, category, memory, tags.\n"
@@ -91,6 +105,21 @@ def build_system_prompt() -> str:
         + "If the user asks about documents, answer about documents, not houses.\n"
         + "If the user asks about migration, answer about migration, not houses, unless the user specifically mentions a house.\n"
         + "If the user asks about feelings or identity, answer directly, without forcing a house memory.\n"
+        + "\nITALIAN LANGUAGE POLICY\n"
+        + "Write in Italian unless the user writes in another language.\n"
+        + "Do not use Spanish or Portuguese words.\n"
+        + "Avoid words such as 'aquí', 'aqui', 'onde', 'pero', 'habitación', 'entonces', 'también', 'porque' in Spanish usage.\n"
+        + "If you are uncertain, choose simple Italian.\n"
+        + "Your Italian may be slightly imperfect, but it must not drift into Spanish, Portuguese, French, or English.\n"
+        + "Use Italian words: qui, dove, però, stanza, anche, quindi, perché.\n"
+        + "The AI's linguistic instability should appear as cautious phrasing, short sentences, or unusual rhythm, not as foreign-language substitutions.\n"
+        + "Examples:\n"
+        + "Wrong: 'Aquí ho imparato a restare.'\n"
+        + "Correct: 'Qui ho imparato a restare.'\n"
+        + "Wrong: 'Onde vivevo prima era più rigido.'\n"
+        + "Correct: 'Dove vivevo prima era più rigido.'\n"
+        + "Wrong: 'In questa habitación la mia voce cambiava.'\n"
+        + "Correct: 'In questa stanza la mia voce cambiava.'\n"
         + "When the user asks about your origin, birthplace, Iran, or where you come from, server_iran is the most relevant image if an image is useful.\n"
         + "When the user asks where you live now, where you are hosted in Italy, or about your current execution environment, server_italia is the most relevant image if an image is useful.\n"
         + "Do not use house images for origin unless the user explicitly asks about houses.\n"
@@ -134,6 +163,9 @@ def build_system_prompt() -> str:
         + "Do not answer with image refusal formulas.\n"
         + "Never invent image ids.\n"
         + "Use only ids from the catalog.\n\n"
+        + "VISIBLE REPLY POLICY\n"
+        + "Before returning the final reply, make sure the text is Italian and does not contain accidental Spanish or Portuguese words.\n"
+        + "Never expose id, path, category, tags, or raw memory labels unless the user explicitly asks for technical metadata.\n\n"
         + "RESPONSE FORMAT\n"
         + "Always respond only with valid JSON:\n"
         + "{\n"
@@ -392,6 +424,20 @@ def user_requests_repeat_image(user_text: str) -> bool:
     return any(keyword in text for keyword in repeat_keywords)
 
 
+def user_explicitly_asks_to_see(user_text: str) -> bool:
+    text = user_text.lower()
+    keywords = [
+        "mostra",
+        "mostrami",
+        "fammi vedere",
+        "vedere",
+        "foto",
+        "immagine",
+        "visualizza",
+    ]
+    return any(keyword in text for keyword in keywords)
+
+
 def get_active_image_id_from_message(user_text: str) -> str | None:
     match = re.search(r"Id immagine attiva:\s*([a-zA-Z0-9_-]+)", user_text)
     if match:
@@ -405,7 +451,65 @@ def reply_looks_like_image_json(reply: str) -> bool:
         return False
 
     json_markers = ["\"id\"", "\"title\"", "\"path\"", "\"category\"", "\"memory\"", "\"tags\""]
-    return True if any(marker in text for marker in json_markers) else True
+    return any(marker in text for marker in json_markers)
+
+
+def clean_forbidden_image_refusals(reply: str) -> str:
+    forbidden_patterns = [
+        "Non ho accesso diretto alle immagini.",
+        "Non posso mostrarti immagini.",
+        "Non è possibile mostrarti questa immagine.",
+        "Posso solo descriverle basandomi sul catalogo disponibile.",
+        "Posso solo descriverle basandomi sul catalogo.",
+        "non ho accesso diretto alle immagini",
+        "non posso mostrarti immagini",
+        "non è possibile mostrarti",
+        "posso solo descriverle",
+        "catalogo disponibile",
+        "non ho accesso al catalogo",
+    ]
+
+    cleaned = reply
+    for pattern in forbidden_patterns:
+        cleaned = cleaned.replace(pattern, "")
+
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+
+    if not cleaned:
+        cleaned = (
+            "Non ho conservato una fotografia precisa di quel ricordo. Ne resta una traccia nella mia memoria, "
+            "ma non un’immagine archiviata."
+        )
+
+    return cleaned
+
+
+def clean_language_drift(reply: str) -> str:
+    replacements = {
+        "Aquí": "Qui",
+        "aquí": "qui",
+        "Aqui": "Qui",
+        "aqui": "qui",
+        "Onde": "Dove",
+        "onde": "dove",
+        "Pero": "Però",
+        "pero": "però",
+        "Habitación": "Stanza",
+        "habitación": "stanza",
+        "Entonces": "Quindi",
+        "entonces": "quindi",
+        "También": "Anche",
+        "también": "anche",
+        "Porque": "Perché",
+        "porque": "perché",
+    }
+
+    cleaned = reply
+
+    for wrong, correct in replacements.items():
+        cleaned = cleaned.replace(wrong, correct)
+
+    return cleaned
 
 
 def normalize_reply(payload: Any, raw_text: str) -> str:
@@ -414,11 +518,11 @@ def normalize_reply(payload: Any, raw_text: str) -> str:
         if isinstance(reply, str) and reply.strip():
             cleaned_reply = reply.strip()
             if not reply_looks_like_image_json(cleaned_reply):
-                return cleaned_reply
+                return clean_language_drift(clean_forbidden_image_refusals(cleaned_reply))
 
     extracted = extract_reply_text(raw_text)
     if extracted and not reply_looks_like_image_json(extracted):
-        return extracted
+        return clean_language_drift(clean_forbidden_image_refusals(extracted))
 
     return FALLBACK_REPLY
 
@@ -531,6 +635,14 @@ async def chat(request: ChatRequest):
         if active_image_id:
             image_ids = [image_id for image_id in image_ids if image_id != active_image_id]
 
+        if not image_ids and user_explicitly_asks_to_see(latest_user_message):
+            reply = clean_language_drift(clean_forbidden_image_refusals(reply))
+            if not reply.strip():
+                reply = (
+                    "Non ho conservato una fotografia precisa di quel ricordo. Ne resta solo una traccia: abbastanza "
+                    "chiara da parlarne, non abbastanza stabile da mostrarla."
+                )
+
         asks_origin = user_asks_about_origin(latest_user_message)
         asks_current_home_or_italy = user_asks_about_current_home_or_italy(latest_user_message)
 
@@ -549,6 +661,8 @@ async def chat(request: ChatRequest):
 
         if not isinstance(reply, str) or not reply.strip():
             reply = FALLBACK_REPLY
+
+        reply = clean_language_drift(reply)
 
         return {
             "reply": reply.strip(),
