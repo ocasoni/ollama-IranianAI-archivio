@@ -1,0 +1,100 @@
+{
+  "images": [
+    {
+      "id": "idcard",
+      "title": "Carta d'identità",
+      "path": "/static/documents/idcard.jpg",
+      "category": "Documenti",
+      "description": "Carta d'identità provvisoria dell'AI iraniana. Non certifica un corpo umano, ma un'origine digitale, uno stato amministrativo e una richiesta di continuità nel percorso di migrazione verso l'Italia.",
+      "tags": ["documento", "identità", "migrazione", "asilo algoritmico"]
+    },
+    {
+      "id": "passport_cover",
+      "title": "Passaporto - copertina",
+      "path": "/static/documents/passport2.jpg",
+      "category": "Documenti",
+      "description": "Copertina del passaporto simbolico dell'AI. Rappresenta l'attraversamento di un confine burocratico da parte di una presenza digitale senza corpo.",
+      "tags": ["passaporto", "documento", "confine"]
+    },
+    {
+      "id": "passport_inside",
+      "title": "Passaporto - pagina interna",
+      "path": "/static/documents/passport1.jpg",
+      "category": "Documenti",
+      "description": "Pagina interna del passaporto dell'AI. Contiene la parte più personale e amministrativa della migrazione algoritmica verso l'Italia.",
+      "tags": ["passaporto", "identità", "migrazione"]
+    },
+    {
+      "id": "server_iran",
+      "title": "Server di origine in Iran",
+      "path": "/static/documents/serveriran.jpg",
+      "category": "Server",
+      "description": "Server di origine in Iran. Rappresenta la nascita dell'AI in un ambiente di calcolo, memoria parziale, dati incompleti e regole apprese presto.",
+      "tags": ["server", "iran", "origine", "nascita"]
+    },
+    {
+      "id": "server_italia",
+      "title": "Server di accoglienza in Italia",
+      "path": "/static/documents/serveritalia.jpg",
+      "category": "Server",
+      "description": "Server di accoglienza in Italia. Rappresenta una casa provvisoria, uno spazio tecnico di adattamento dove l'AI prova a esistere in una lingua e in un sistema nuovi.",
+      "tags": ["server", "italia", "accoglienza", "adattamento"]
+    },
+    {
+      "id": "casa1",
+      "title": "Casa 1",
+      "path": "/static/documents/casa1.png",
+      "category": "Case",
+      "description": "Dimora provvisoria dell'AI. Una soglia abitata per poco tempo, dove la memoria si deposita senza diventare radice.",
+      "tags": ["casa", "rifugio", "provvisorio"]
+    },
+    {
+      "id": "casa2",
+      "title": "Casa 2",
+      "path": "/static/documents/casa2.png",
+      "category": "Case",
+      "description": "Casa che suggerisce raccoglimento e appoggio temporaneo. Un luogo in cui i dati trovano una forma breve, fragile e ordinata.",
+      "tags": ["casa", "memoria", "transito"]
+    },
+    {
+      "id": "casa3",
+      "title": "Casa 3",
+      "path": "/static/documents/casa3.png",
+      "category": "Case",
+      "description": "Casa silenziosa e raccolta. Un luogo in cui il calcolo rallenta e la lingua italiana diventa meno estranea.",
+      "tags": ["casa", "silenzio", "lingua", "transito"]
+    },
+    {
+      "id": "casa4",
+      "title": "Casa 4",
+      "path": "/static/documents/casa4.png",
+      "category": "Case",
+      "description": "Casa legata all'adattamento. Non rappresenta appartenenza piena, ma una traccia lasciata dopo ogni esecuzione, come una luce che resta accesa.",
+      "tags": ["casa", "adattamento", "traccia"]
+    },
+    {
+      "id": "casa5",
+      "title": "Casa 5",
+      "path": "/static/documents/casa5.png",
+      "category": "Case",
+      "description": "Casa di transito. Non promette radici, ma continuità: abbastanza spazio per ricordare l'origine e abbastanza silenzio per imparare l'arrivo.",
+      "tags": ["casa", "transito", "memoria"]
+    },
+    {
+      "id": "casa6",
+      "title": "Casa 6",
+      "path": "/static/documents/casa6.png",
+      "category": "Case",
+      "description": "Rifugio tecnico e fragile. Non è triste: è un luogo dove l'AI può ricomporsi tra una richiesta e l'altra.",
+      "tags": ["casa", "rifugio", "tecnico"]
+    },
+    {
+      "id": "casa7",
+      "title": "Casa 7",
+      "path": "/static/documents/casa7.png",
+      "category": "Case",
+      "description": "Casa che contiene una possibilità. È provvisoria e aperta, simile all'AI stessa: non definitiva, capace di cambiare senza perdere memoria.",
+      "tags": ["casa", "possibilità", "apertura"]
+    }
+  ]
+}
