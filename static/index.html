@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI iraniana in Italia</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <aside id="folders-panel">
+      <h2>Archivio</h2>
+      <div id="folders"></div>
+    </aside>
+
+    <main id="content-panel">
+  <h1 id="folder-title">Seleziona una cartella</h1>
+
+  <div id="folder-content"></div>
+
+  <div id="image-viewer">
+    <div id="viewer-header">
+      <h2 id="viewer-title"></h2>
+
+      <div id="viewer-controls">
+        <button class="viewer-button" id="prev-image" type="button">←</button>
+        <button class="viewer-button" id="next-image" type="button">→</button>
+        <button class="viewer-button" id="ask-image" type="button">Chiedi</button>
+        <button class="viewer-button" id="close-viewer" type="button">Griglia</button>
+      </div>
+    </div>
+
+    <div id="viewer-image-wrap">
+      <img id="viewer-image" src="" alt="">
+    </div>
+  </div>
+</main>
+
+    <aside id="chat-panel">
+      <h2>Chat con AI iraniana</h2>
+
+      <div id="chat"></div>
+
+      <div id="active-image-box">
+        <span id="active-image-label"></span>
+        <button id="clear-image" type="button">Chiudi immagine</button>
+      </div>  
+
+      <button id="suggestion-button" type="button"></button>
+
+      <form id="form">
+        <input id="input" type="text" placeholder="Scrivi un messaggio..." autocomplete="off">
+        <button id="send" type="submit">Invia</button>
+      </form>
+    </aside>
+
+  </div>
+
+    <script src="/static/scripts/folders.js?v=3"></script>
+    <script src="/static/scripts/chat.js?v=9"></script>
+    <script src="/static/scripts/api.js?v=9"></script>
+    <script src="/static/scripts/main.js?v=12"></script>
+</body>
+</html>
