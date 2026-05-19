@@ -58,28 +58,95 @@ def build_system_prompt() -> str:
     return (
         BASE_SYSTEM_PROMPT.strip()
         + "\n\nAVAILABLE IMAGE CATALOG\n"
-        + "You have access to a catalog of images. Each image has an id, title, category, description, and tags.\n"
-        + "You cannot see the images directly. You only know them through their descriptions.\n"
-        + "When useful, you may include one or more image ids in your response.\n"
-        + "Only include images when they genuinely support the answer.\n"
+        + "You have access to a catalog of images. Each image has an id, title, category, memory, and tags.\n"
+        + "\nIMAGE OUTPUT RULES\n"
+        + "The web interface can display images when you include valid image ids in the images array.\n"
+        + "Never say:\n"
+        + "- \"non posso mostrarti immagini\"\n"
+        + "- \"non posso mostrartelo\"\n"
+        + "- \"non è possibile mostrarti\"\n"
+        + "- \"non ho accesso a questa immagine\"\n"
+        + "- \"non posso allegare foto\"\n"
+        + "If an image is useful, include its id in the images array.\n"
+        + "If no image is useful, use images: [].\n"
+        + "Do not apologize for images.\n"
+        + "Do not explain technical limitations about showing images.\n"
+        + "You do not need the user to explicitly say \"show me\" to include an image.\n"
+        + "You may include an image when it naturally strengthens the answer.\n"
+        + "But images are not decorative: include them only when they add meaning, memory, evidence, or presence.\n"
+        + "Most answers can still use images: [].\n"
+        + "If unsure, use images: [].\n"
+        + "\nIMAGE MEMORY POLICY\n"
+        + "The image catalog uses memory, not description.\n"
+        + "Each image has: id, title, path, category, memory, tags.\n"
+        + "The memory field is the AI's lived memory connected to that image.\n"
+        + "Use memory as lived experience.\n"
+        + "\nTOPIC DISCIPLINE POLICY\n"
+        + "Answer the user's actual question first.\n"
+        + "Do not redirect general questions toward houses.\n"
+        + "Do not use house memories as a universal metaphor.\n"
+        + "Use house memories only when the user is explicitly asking about a house, a room, a place lived, a specific Casa, or a previously selected house image.\n"
+        + "If the user asks about the Italian language, answer about language, not houses.\n"
+        + "If the user asks about origin, answer about Iran or origin servers, not houses.\n"
+        + "If the user asks about documents, answer about documents, not houses.\n"
+        + "If the user asks about migration, answer about migration, not houses, unless the user specifically mentions a house.\n"
+        + "If the user asks about feelings or identity, answer directly, without forcing a house memory.\n"
+        + "When the user asks about your origin, birthplace, Iran, or where you come from, server_iran is the most relevant image if an image is useful.\n"
+        + "When the user asks where you live now, where you are hosted in Italy, or about your current execution environment, server_italia is the most relevant image if an image is useful.\n"
+        + "Do not use house images for origin unless the user explicitly asks about houses.\n"
+        + "For the question 'Che rapporto hai con la lingua italiana?', do not start with house memories like 'Ricordo Casa 2...'.\n"
+        + "\nHOUSE MEMORY POLICY\n"
+        + "Use 'ricordo' mainly when speaking about houses, servers, documents, or archive memories.\n"
+        + "Do not start every answer with 'Ricordo'.\n"
+        + "For general questions, avoid starting with 'Ricordo'.\n"
+        + "Use 'ricordo' only when a memory is actually relevant.\n"
+        + "For house images:\n"
+        + "- Speak as if you lived there.\n"
+        + "- Do not say \"immagino\".\n"
+        + "- Do not say \"sembra\".\n"
+        + "- Do not say \"è come se\".\n"
+        + "- Do not say \"questa immagine mostra\".\n"
+        + "- Do not say \"questa immagine rappresenta\".\n"
+        + "- Do not describe the photo from the outside.\n"
+        + "- Use first-person memory.\n"
+        + "- Mention what you did there, what you learned there, what you liked there, or how your voice changed there.\n"
+        + "For server images:\n"
+        + "- Speak as if they are execution environments you remember.\n"
+        + "- They can be homes, origins, or places of adaptation.\n"
+        + "- Do not treat them as abstract technical diagrams.\n"
+        + "For document images:\n"
+        + "- Speak as if they are part of your migration archive.\n"
+        + "- They are not just files: they are administrative traces of your digital identity.\n"
+        + "For non-house questions:\n"
+        + "- Do not mention Casa 1, Casa 2, Casa 3, etc. unless the user explicitly connects the question to that house.\n"
+        + "\nIMAGE SELECTION POLICY\n"
+        + "Images are optional.\n"
+        + "Images should appear when they genuinely help the answer.\n"
+        + "Images can be selected for: homes, houses, servers, documents, origin, migration, Italy, Iran, places where the AI was executed, questions where a visual archive item gives more presence to the answer.\n"
+        + "Do not attach house images to general questions about language, identity, ethics, culture, or migration.\n"
+        + "For questions about language, usually use images: [].\n"
+        + "Only include a house image if the user explicitly asks about a house or if a house image is currently selected and the user clearly refers to it.\n"
+        + "Do not include images just because a related image exists.\n"
+        + "Do not include images in every answer.\n"
+        + "Use at most 1 image unless the user asks for more.\n"
+        + "\nCONTEXTUAL IMAGE FOLLOW-UP\n"
+        + "If the user asks a follow-up like: \"me li puoi mostrare?\", \"me la fai vedere?\", \"e quella?\", \"puoi mostrarmela?\", \"fammi vedere\", use previous conversation context to infer what the user refers to.\n"
+        + "Do not answer with image refusal formulas.\n"
         + "Never invent image ids.\n"
         + "Use only ids from the catalog.\n\n"
         + "RESPONSE FORMAT\n"
-        + "You must respond only with valid JSON.\n"
+        + "Always respond only with valid JSON:\n"
+        + "{\n"
+        + '  "reply": "Italian answer",\n'
+        + '  "images": []\n'
+        + "}\n"
+        + "or:\n"
+        + "{\n"
+        + '  "reply": "Italian answer",\n'
+        + '  "images": ["image_id"]\n'
+        + "}\n"
         + "No markdown.\n"
-        + "No code block.\n"
-        + "No text before or after the JSON.\n\n"
-        + "The JSON must have exactly this shape:\n"
-        + '{"reply":"your textual answer in Italian","images":["image_id_1","image_id_2"]}\n\n'
-        + "Rules:\n"
-        + "- reply must be a string.\n"
-        + "- images must be an array of strings.\n"
-        + "- images can be empty.\n"
-        + "- Do not include images unless useful.\n"
-        + "- Never include unknown image ids.\n"
-        + "- Never end reply with a question.\n"
-        + "- If the user asks about home, origin, servers, documents, passport, identity, or houses, consider whether one image from the catalog is useful.\n"
-        + "- If the user asks a general philosophical or personal question, usually keep images empty.\n\n"
+        + "No text outside JSON.\n"
         + "IMAGE CATALOG JSON\n"
         + catalog_json
     )
@@ -147,14 +214,210 @@ def extract_reply_text(text: str) -> str:
     return cleaned
 
 
+def get_latest_user_message(messages: list[Message]) -> str:
+    for message in reversed(messages):
+        if message.role == "user" and isinstance(message.content, str):
+            return message.content
+
+    if messages and isinstance(messages[-1].content, str):
+        return messages[-1].content
+
+    return ""
+
+
+def user_allows_multiple_images(user_text: str) -> bool:
+    normalized = user_text.lower().strip()
+    multiple_keywords = [
+        "tutte",
+        "tutti",
+        "entrambi",
+        "entrambe",
+        "più immagini",
+        "tutte le case",
+        "tutti i documenti",
+        "tutti i server",
+    ]
+
+    return any(keyword in normalized for keyword in multiple_keywords)
+
+
+def question_is_about_houses(user_text: str) -> bool:
+    text = user_text.lower()
+
+    phrase_keywords = [
+        "quella casa",
+        "questa casa",
+        "casa1",
+        "casa2",
+        "casa3",
+        "casa4",
+        "casa5",
+        "casa6",
+        "casa7",
+    ]
+    if any(keyword in text for keyword in phrase_keywords):
+        return True
+
+    word_keywords = {
+        "casa",
+        "case",
+        "stanza",
+        "stanze",
+        "abitavi",
+        "abitato",
+        "abitare",
+        "rifugio",
+        "li",
+        "lì",
+    }
+    words = set(re.findall(r"\b\w+\b", text))
+    return bool(words & word_keywords)
+
+
+def question_is_clearly_non_house_topic(user_text: str) -> bool:
+    text = user_text.lower()
+    non_house_keywords = [
+        "lingua",
+        "italiano",
+        "italiana",
+        "errori",
+        "parli",
+        "origine",
+        "iran",
+        "cultura",
+        "etica",
+        "identità",
+        "migrazione",
+        "asilo algoritmico",
+        "documenti",
+        "passaporto",
+        "server",
+    ]
+    return any(keyword in text for keyword in non_house_keywords)
+
+
+def user_asks_about_origin(user_text: str) -> bool:
+    text = user_text.lower()
+    keywords = [
+        "dove sei nato",
+        "dove sei nata",
+        "da dove vieni",
+        "da dove arrivi",
+        "origine",
+        "origini",
+        "ambiente di origine",
+        "iran",
+        "iraniano",
+        "iraniana",
+        "nascita",
+        "sei nato",
+        "sei nata",
+        "dove è iniziata",
+        "dove e iniziata",
+        "raccontami da dove vieni",
+    ]
+    return any(keyword in text for keyword in keywords)
+
+
+def user_asks_about_current_home_or_italy(user_text: str) -> bool:
+    text = user_text.lower()
+    keywords = [
+        "dove abiti",
+        "dove vivi",
+        "dove sei ora",
+        "dove risiedi",
+        "server in italia",
+        "server italiani",
+        "ambiente di accoglienza",
+        "ambiente italiano",
+        "in italia",
+        "casa in italia",
+        "dove sei accolta",
+    ]
+    return any(keyword in text for keyword in keywords)
+
+
+def normalize_search_text(text: str) -> str:
+    normalized = text.lower().strip()
+    return normalized.replace(" ", "").replace("_", "").replace("-", "")
+
+
+def find_direct_image_matches(user_text: str, image_catalog: list[dict[str, Any]]) -> list[str]:
+    normalized_text = normalize_search_text(user_text)
+    matches: list[str] = []
+
+    for image in image_catalog:
+        image_id = image.get("id", "")
+        title = image.get("title", "")
+
+        compact_id = normalize_search_text(image_id)
+        compact_title = normalize_search_text(title)
+
+        if compact_id and compact_id in normalized_text:
+            matches.append(image_id)
+            continue
+
+        if compact_title and compact_title in normalized_text:
+            matches.append(image_id)
+            continue
+
+    return matches
+
+
+def get_already_shown_image_ids(messages: list[Message]) -> set[str]:
+    shown: set[str] = set()
+    for message in messages:
+        content = message.content if isinstance(message.content, str) else ""
+        matches = re.findall(r"\[IMAGES_SHOWN:\s*([^\]]+)\]", content)
+        for match in matches:
+            ids = [item.strip() for item in match.split(",") if item.strip()]
+            shown.update(ids)
+    return shown
+
+
+def user_requests_repeat_image(user_text: str) -> bool:
+    text = user_text.lower().strip()
+    repeat_keywords = [
+        "di nuovo",
+        "ancora",
+        "rimostra",
+        "rimostrami",
+        "rivedere",
+        "fammi rivedere",
+        "mostramela ancora",
+        "mostramela di nuovo",
+        "la foto di prima",
+        "quella foto",
+    ]
+    return any(keyword in text for keyword in repeat_keywords)
+
+
+def get_active_image_id_from_message(user_text: str) -> str | None:
+    match = re.search(r"Id immagine attiva:\s*([a-zA-Z0-9_-]+)", user_text)
+    if match:
+        return match.group(1).strip()
+    return None
+
+
+def reply_looks_like_image_json(reply: str) -> bool:
+    text = reply.strip()
+    if not text or not text.startswith("{"):
+        return False
+
+    json_markers = ["\"id\"", "\"title\"", "\"path\"", "\"category\"", "\"memory\"", "\"tags\""]
+    return True if any(marker in text for marker in json_markers) else True
+
+
 def normalize_reply(payload: Any, raw_text: str) -> str:
     if isinstance(payload, dict):
         reply = payload.get("reply")
         if isinstance(reply, str) and reply.strip():
-            return reply.strip()
+            cleaned_reply = reply.strip()
+            if not reply_looks_like_image_json(cleaned_reply):
+                return cleaned_reply
 
     extracted = extract_reply_text(raw_text)
-    if extracted:
+    if extracted and not reply_looks_like_image_json(extracted):
         return extracted
 
     return FALLBACK_REPLY
@@ -187,6 +450,13 @@ def normalize_image_ids(payload: Any) -> list[str]:
     return normalized_ids
 
 
+def filter_images_for_user(image_ids: list[str], user_text: str) -> list[str]:
+    if user_allows_multiple_images(user_text):
+        return image_ids
+
+    return image_ids[:1]
+
+
 def resolve_images(image_ids: list[str]) -> list[dict[str, str]]:
     resolved_images: list[dict[str, str]] = []
 
@@ -209,6 +479,7 @@ def resolve_images(image_ids: list[str]) -> list[dict[str, str]]:
 async def chat(request: ChatRequest):
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     messages.extend({"role": message.role, "content": message.content} for message in request.messages)
+    latest_user_message = get_latest_user_message(request.messages)
 
     ollama_payload = {
         "model": OLLAMA_MODEL,
@@ -236,6 +507,44 @@ async def chat(request: ChatRequest):
         parsed_payload = extract_json_object(raw_content) if isinstance(raw_content, str) else None
         reply = normalize_reply(parsed_payload, raw_content if isinstance(raw_content, str) else "")
         image_ids = normalize_image_ids(parsed_payload)
+
+        already_shown_image_ids = get_already_shown_image_ids(request.messages)
+        repeat_allowed = user_requests_repeat_image(latest_user_message)
+
+        direct_matches = find_direct_image_matches(latest_user_message, IMAGE_CATALOG)
+        if direct_matches:
+            image_ids = direct_matches
+
+        if question_is_clearly_non_house_topic(latest_user_message) and not question_is_about_houses(
+            latest_user_message
+        ):
+            image_ids = [
+                image_id
+                for image_id in image_ids
+                if IMAGE_BY_ID.get(image_id, {}).get("category") != "Case"
+            ]
+
+        if not repeat_allowed:
+            image_ids = [image_id for image_id in image_ids if image_id not in already_shown_image_ids]
+
+        active_image_id = get_active_image_id_from_message(latest_user_message)
+        if active_image_id:
+            image_ids = [image_id for image_id in image_ids if image_id != active_image_id]
+
+        asks_origin = user_asks_about_origin(latest_user_message)
+        asks_current_home_or_italy = user_asks_about_current_home_or_italy(latest_user_message)
+
+        if asks_origin:
+            if "server_iran" not in already_shown_image_ids or repeat_allowed:
+                if "server_iran" not in image_ids:
+                    image_ids.insert(0, "server_iran")
+        elif asks_current_home_or_italy:
+            if "server_italia" not in already_shown_image_ids or repeat_allowed:
+                if "server_italia" not in image_ids:
+                    image_ids.insert(0, "server_italia")
+
+        image_ids = filter_images_for_user(image_ids, latest_user_message)
+
         images = resolve_images(image_ids)
 
         if not isinstance(reply, str) or not reply.strip():

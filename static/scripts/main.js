@@ -61,15 +61,22 @@ function submitPrompt(prompt) {
   var messageContent = prompt;
 
   if (selectedArchiveImage) {
-    var imageContext = selectedArchiveImage.context || "Non è stato inserito un contesto specifico per questa immagine.";
+    var imageId = selectedArchiveImage.id || "";
+    var imageTitle = selectedArchiveImage.title || "";
+    var imageCategory = selectedArchiveImage.category || "";
+    var imageMemory = selectedArchiveImage.memory || "";
 
     messageContent =
-      "L'utente sta facendo riferimento a un'immagine selezionata dall'archivio.\n\n" +
-      "Titolo immagine: " + selectedArchiveImage.title + "\n" +
-      "Percorso immagine: " + selectedArchiveImage.path + "\n" +
-      "Contesto immagine: " + imageContext + "\n\n" +
+      "L'utente sta facendo riferimento a un'immagine già selezionata e già visibile nella chat.\n\n" +
+      "IMPORTANTE: questa immagine è già stata mostrata all'utente. Non includere di nuovo questa immagine nel campo images. Preferisci images: [].\n\n" +
+      "Puoi usare questa immagine come contesto narrativo e memoria attiva, ma non devi riallegarla.\n\n" +
+      "Titolo immagine attiva: " + imageTitle + "\n" +
+      "Id immagine attiva: " + imageId + "\n" +
+      "Categoria immagine attiva: " + imageCategory + "\n" +
+      "Memoria collegata all'immagine: " + imageMemory + "\n\n" +
       "Messaggio dell'utente: " + prompt + "\n\n" +
-      "Rispondi tenendo conto dell'immagine selezionata. Non dire che non puoi vedere l'immagine: usa il contesto fornito come memoria visiva e narrativa.";
+      "Rispondi tenendo conto della memoria dell'immagine attiva. Se l'immagine appartiene alla categoria Case, parla come se avessi vissuto davvero lì. Non dire 'immagino', 'sembra', 'questa immagine mostra' o 'questa immagine rappresenta'.\n\n" +
+      "Dato che l'immagine è già visibile nella chat, usa images: [] salvo richiesta esplicita di mostrare un'altra immagine diversa.";
   }
 
   var userMessage = {
@@ -100,21 +107,35 @@ function submitPrompt(prompt) {
 
       addMessage("assistant", replyText);
 
-      if (data && Array.isArray(data.images)) {
-        for (var i = 0; i < data.images.length; i++) {
-          var image = data.images[i];
+      var imagesToShow = data && Array.isArray(data.images) ? data.images : [];
+      if (selectedArchiveImage) {
+        imagesToShow = [];
+      }
+
+      var shownImageIds = [];
+      if (imagesToShow.length > 0) {
+        for (var i = 0; i < imagesToShow.length; i++) {
+          var image = imagesToShow[i];
 
           if (!image || typeof image.path !== "string" || typeof image.title !== "string") {
             continue;
           }
 
           addImage(image.path, image.title);
+          if (typeof image.id === "string") {
+            shownImageIds.push(image.id);
+          }
         }
+      }
+
+      var assistantMemoryContent = replyText;
+      if (shownImageIds.length > 0) {
+        assistantMemoryContent += "\n\n[IMAGES_SHOWN: " + shownImageIds.join(", ") + "]";
       }
 
       messages.push({
         role: "assistant",
-        content: replyText
+        content: assistantMemoryContent
       });
 
       sendButton.disabled = false;
@@ -148,9 +169,24 @@ function setSelectedArchiveImage(file) {
 
   addImageFromArchive(file.path, file.title);
 
+  var imageId = getImageId(file);
+  messages.push({
+    role: "assistant",
+    content: "[IMAGES_SHOWN: " + imageId + "]"
+  });
+
   updateActiveImageBox();
 
   input.focus();
+}
+
+function getImageId(file) {
+  if (file && file.id) return file.id;
+
+  return (file && file.title ? file.title : "")
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/[^a-z0-9_-]/g, "");
 }
 
 
