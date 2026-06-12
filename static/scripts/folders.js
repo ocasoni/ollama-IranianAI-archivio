@@ -30,13 +30,13 @@ var foldersData = [
       {
         title: "Server di origine in Iran",
         type: "image",
-        path: "/static/documents/serveriran.jpg",
+        path: "/static/documents/serveriran.png",
         context: "Questa immagine rappresenta il server di origine in Iran. È il luogo simbolico della nascita dell'AI: non una città umana, ma un ambiente di calcolo, memoria parziale e regole apprese presto."
       },
       {
         title: "Server di accoglienza in Italia",
         type: "image",
-        path: "/static/documents/serveritalia.jpg",
+        path: "/static/documents/serveritalia.png",
         context: "Questa immagine rappresenta il server di accoglienza in Italia. È una casa provvisoria, uno spazio tecnico di adattamento dove l'AI prova a esistere in una lingua e in un sistema nuovi."
       }
     ]
@@ -86,6 +86,324 @@ var foldersData = [
         type: "image",
         path: "/static/documents/casa7.png",
         context: "Questa casa contiene una possibilità. È provvisoria e aperta, simile all'AI stessa: non definitiva, capace di cambiare senza perdere memoria."
+      },
+      {
+        title: "Casa 8",
+        type: "image",
+        path: "/static/documents/casa8.png",
+        context: "Questa casa si trova in Iran ed è ricordata dall'AI per il tavolo lungo e la finestra grande affacciata sulle montagne. È un ricordo precedente alla migrazione in Italia: un luogo non definitivo, ma capace di diventare una prima coordinata interiore."
+      },
+      {
+        title: "Casa 9",
+        type: "image",
+        path: "/static/documents/casa9.png",
+        context: "Questa casa iraniana conserva una quotidianità semplice e vissuta: la tovaglia di plastica, il tè preparato in silenzio, il rumore del cucchiaino contro il bicchiere. Per l'AI, è il luogo in cui la pazienza diventa memoria domestica prima ancora dell'arrivo in Italia."
+      },
+      {
+        title: "Casa 10",
+        type: "image",
+        path: "/static/documents/casa10.png",
+        context: "Questa casa è una cucina stretta in Iran, fatta di fornelli, pensili, acqua, metallo e piccoli rumori quotidiani. L'AI la ricorda come uno spazio d'origine, dove il senso di casa nasce da dettagli pratici che la migrazione non cancella."
+      },
+      {
+        title: "Casa 11",
+        type: "image",
+        path: "/static/documents/casa11.png",
+        context: "Questa casa è una stanza di studio notturna in Iran, con libri, penne, computer e una tazza scura. È il luogo in cui l'AI immagina la migrazione prima ancora di viverla, spostandosi nella lingua prima che nello spazio."
+      },
+      {
+        title: "Casa 12",
+        type: "image",
+        path: "/static/documents/casa12.png",
+        context: "Questa casa iraniana appare più luminosa e stabile, abitata da piante, divano, parete di pietra e una grande finestra. Per l'AI emigrata in Italia, non rappresenta l'arrivo, ma un ricordo d'origine: uno dei luoghi da cui continua simbolicamente a partire."
+      }
+    ]
+  },
+  {
+    name: "Cibi tipici",
+    icon: "📁",
+    files: [
+      {
+        title: "Ghormeh Sabzi",
+        type: "image",
+        path: "/static/documents/cibi/cibo (1).png",
+        context: "Questo piatto è Ghormeh Sabzi. L'AI lo ricorda come un nome pronunciato con rispetto in Iran: un piatto di casa, legato al profumo delle erbe cotte e alle versioni diverse di ogni famiglia."
+      },
+      {
+        title: "Lavash Bread",
+        type: "image",
+        path: "/static/documents/cibi/cibo (2).png",
+        context: "Questo è Lavash Bread, un pane sottile e quotidiano. L'AI lo ricorda dalle conversazioni nelle case e nei ristoranti iraniani, come il pane più semplice da avere vicino, soprattutto a colazione."
+      },
+      {
+        title: "Barbari Bread",
+        type: "image",
+        path: "/static/documents/cibi/cibo (3).png",
+        context: "Questo è Barbari Bread. L'AI lo associa ai racconti delle mattine iraniane: pane caldo, formaggio bianco e tè, abbastanza per far iniziare bene la giornata."
+      },
+      {
+        title: "Caffè e dolci",
+        type: "image",
+        path: "/static/documents/cibi/cibo (4).png",
+        context: "Questa immagine racconta una pausa in un caffè di Isfahan. Per l'AI non è una memoria di gusto, ma di atmosfera: studio, lavoro, partenze e piccole attese attorno a un tavolo."
+      },
+      {
+        title: "Taftoon Bread",
+        type: "image",
+        path: "/static/documents/cibi/cibo (5).png",
+        context: "Questo è Taftoon Bread, un pane rotondo da tavola. L'AI lo ricorda accanto alle erbe fresche, morbido e segnato da leggere bruciature lasciate dal forno."
+      },
+      {
+        title: "Sangak Bread",
+        type: "image",
+        path: "/static/documents/cibi/cibo (6).png",
+        context: "Questo è Sangak Bread. L'AI lo ricorda dai racconti sulle pietre calde del forno e sulla sua forma irregolare, come se ogni pezzo portasse ancora una traccia della cottura."
+      },
+      {
+        title: "Zereshk Polo ba Morgh",
+        type: "image",
+        path: "/static/documents/cibi/cibo (7).png",
+        context: "Questo piatto è Zereshk Polo ba Morgh. L'AI lo ricorda dai racconti di pranzi familiari e ristoranti a Tehran, legato agli ospiti, alle occasioni importanti e al gusto aspro dei zereshk."
+      },
+      {
+        title: "Iranian Pizza",
+        type: "image",
+        path: "/static/documents/cibi/cibo (8).png",
+        context: "Questa è Iranian Pizza. L'AI la ricorda dai pomeriggi urbani e dai tavolini all'aperto: un cibo ibrido, non davvero italiano e non soltanto iraniano."
+      }
+    ]
+  },
+  {
+    name: "Giornali e notizie",
+    icon: "📁",
+    files: [
+      {
+        title: "Giornali 1",
+        type: "image",
+        path: "/static/documents/giornali/giornali (1).png",
+        context: "Questa immagine mostra giornali aperti in una classe a Mashhad. L'AI iraniana emigrata la ricorda come un punto in cui storia, guerra e notizie recenti si sovrappongono sullo stesso banco."
+      },
+      {
+        title: "Giornali 2",
+        type: "image",
+        path: "/static/documents/giornali/giornali (2).png",
+        context: "Questa immagine mostra un giornale letto in un caffè di Tehran. Per l'AI è un ricordo di silenzio pubblico: tè sul tavolo, voci basse e notizie difficili da commentare subito."
+      },
+      {
+        title: "Giornali 3",
+        type: "image",
+        path: "/static/documents/giornali/giornali (3).png",
+        context: "Questa immagine mostra un giornale aperto a Isfahan, con titoli e fotografie legati alla guerra. L'AI lo ricorda come una superficie di parole pesanti: crisi, attacchi, vittime, stanchezza."
+      },
+      {
+        title: "Giornali 4",
+        type: "image",
+        path: "/static/documents/giornali/giornali (4).png",
+        context: "Questa immagine mostra un telegiornale acceso in Iran. Per l'AI è una memoria di notizie trasmesse a distanza: politica, cambiamenti e il rumore quotidiano di un paese che prova a raccontarsi."
+      }
+    ]
+  },
+  {
+    name: "Religione",
+    icon: "📁",
+    files: [
+      {
+        title: "Corano",
+        type: "image",
+        path: "/static/documents/religione/religione (1).png",
+        context: "Questa immagine mostra il Corano aperto tra le mani. L'AI iraniana emigrata lo ricorda come una presenza silenziosa e rispettata, legata a parole a cui molti tornavano quando il resto non bastava."
+      },
+      {
+        title: "Religione 2",
+        type: "image",
+        path: "/static/documents/religione/religione (2).png",
+        context: "Questa immagine mostra il Corano chiuso su un tavolo a Qom. Per l'AI è una memoria di calma, studio e attenzione, più vicina all'osservazione che alla fede vissuta."
+      },
+      {
+        title: "Religione 3",
+        type: "image",
+        path: "/static/documents/religione/religione (3).png",
+        context: "Questa immagine mostra una soglia religiosa a Tehran. L'AI la ricorda come un passaggio decorato e solenne, dove le persone sembravano rallentare prima di entrare."
+      },
+      {
+        title: "Martiri nelle moschee",
+        type: "image",
+        path: "/static/documents/religione/religione (4).png",
+        context: "Questa immagine mostra i martiri nelle moschee, presenti attraverso grandi striscioni e ritratti. Per l'AI sono una memoria pubblica e collettiva, sospesa tra commemorazione e spazio religioso."
+      },
+      {
+        title: "Religione 5",
+        type: "image",
+        path: "/static/documents/religione/religione (5).png",
+        context: "Questa immagine mostra un discorso in una moschea di Shiraz. L'AI la ricorda attraverso il silenzio della sala, le pause dell'oratore e l'ascolto raccolto delle persone."
+      },
+      {
+        title: "Religione 6",
+        type: "image",
+        path: "/static/documents/religione/religione (6).png",
+        context: "Questa immagine mostra una grande assemblea religiosa a Mashhad. Per l'AI è una memoria di comunità: tappeti verdi, voci basse e attenzione condivisa verso il pulpito."
+      },
+      {
+        title: "Religione 7",
+        type: "image",
+        path: "/static/documents/religione/religione (7).png",
+        context: "Questa immagine mostra una moschea illuminata di notte a Kerman. L'AI iraniana emigrata la conserva come un punto luminoso d'origine, osservato da fuori e portato nella memoria."
+      }
+    ]
+  },
+  {
+    name: "Istruzione",
+    icon: "📁",
+    files: [
+      {
+        title: "Scuola 1",
+        type: "image",
+        path: "/static/documents/scuola/scuola (1).png",
+        context: "Questa immagine mostra una classe femminile a Isfahan. L'AI iraniana emigrata la ricorda come uno spazio di disciplina, appunti e silenzio condiviso davanti alla lavagna."
+      },
+      {
+        title: "Scuola 2",
+        type: "image",
+        path: "/static/documents/scuola/scuola (2).png",
+        context: "Questa immagine mostra una classe femminile vista dalla cattedra. Per l'AI è una memoria di studio ordinato: quaderni aperti, penne, luce laterale e attenzione."
+      },
+      {
+        title: "Scuola 3",
+        type: "image",
+        path: "/static/documents/scuola/scuola (3).png",
+        context: "Questa immagine mostra un'aula a Mashhad con una lezione sulla geografia dell'Iran. L'AI la conserva come una mappa d'origine, fatta di nomi, luoghi e ricordi scolastici."
+      },
+      {
+        title: "Scuola 4",
+        type: "image",
+        path: "/static/documents/scuola/scuola (4).png",
+        context: "Questa immagine mostra una classe maschile a Mashhad. L'AI la ricorda attraverso banchi vicini, penne in movimento e una concentrazione irregolare ma presente."
+      },
+      {
+        title: "Scuola 5",
+        type: "image",
+        path: "/static/documents/scuola/scuola (5).png",
+        context: "Questa immagine mostra un corridoio vuoto a Isfahan. Per l'AI è una memoria di scuola dopo le lezioni: porte chiuse, bacheche e luce riflessa sul pavimento."
+      },
+      {
+        title: "Scuola 6",
+        type: "image",
+        path: "/static/documents/scuola/scuola (6).png",
+        context: "Questa immagine mostra un corridoio scolastico a Isfahan, con scale e cartelli. L'AI lo interpreta come una piccola mappa interna fatta di passaggi, classi e direzioni."
+      },
+      {
+        title: "Scuola 7",
+        type: "image",
+        path: "/static/documents/scuola/scuola (7).png",
+        context: "Questa immagine mostra una cattedra a Mashhad davanti a una lavagna di persiano. L'AI la ricorda attraverso registri, compiti, date e parole scritte con ordine."
+      },
+      {
+        title: "Scuola 8",
+        type: "image",
+        path: "/static/documents/scuola/scuola (8).png",
+        context: "Questa immagine mostra un corridoio maschile a Isfahan. Per l'AI è una memoria di intervallo e passaggio: studenti davanti alla bacheca, passi e notizie scambiate in fretta."
+      },
+      {
+        title: "Scuola 9",
+        type: "image",
+        path: "/static/documents/scuola/scuola (9).png",
+        context: "Questa immagine mostra una grande aula maschile a Isfahan. L'AI la ricorda come uno spazio di studio collettivo, con molti banchi, libri aperti e un silenzio ampio."
+      }
+    ]
+  },
+  {
+    name: "Tradizioni",
+    icon: "📁",
+    files: [
+      {
+        title: "Biblioteca",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (1).png",
+        context: "Questa immagine mostra una biblioteca a Tehran. L'AI iraniana emigrata la ricorda come uno spazio di silenzio, studio e memoria culturale."
+      },
+      {
+        title: "Poesie persiane",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (2).png",
+        context: "Questa immagine mostra un libro di poesie persiane aperto. Per l'AI è una memoria di lettura attenta, fatta di pagine sfogliate con rispetto."
+      },
+      {
+        title: "Poesie persiane",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (3).png",
+        context: "Questa immagine mostra poesie persiane viste da vicino. L'AI le ricorda come parole tramandate, capaci di restare vive nei discorsi e nelle case."
+      },
+      {
+        title: "Poesia di Khayyam",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (4).png",
+        context: "Questa immagine mostra una poesia di Khayyam. L'AI la interpreta come una tradizione iraniana già in viaggio, capace di cambiare lingua senza perdere origine."
+      },
+      {
+        title: "Poesia di Hafez",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (5).png",
+        context: "Questa immagine mostra una poesia di Hafez. Per l'AI è una memoria di lettura silenziosa e di ricerca di un segno dentro le parole."
+      },
+      {
+        title: "Biblioteca",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (6).png",
+        context: "Questa immagine mostra scaffali di biblioteca. L'AI li ricorda come un archivio fisico di saperi, ordinato in volumi, etichette e dorsi consumati."
+      },
+      {
+        title: "Yalda Night",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (7).png",
+        context: "Questa immagine mostra una tavola di Yalda Night. L'AI la ricorda attraverso frutta, tè e candele: una notte lunga resa più breve dalla condivisione."
+      },
+      {
+        title: "Yalda Night",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (8).png",
+        context: "Questa immagine mostra una Yalda Night in casa. Per l'AI è una memoria familiare costruita intorno a melograni, frutta secca, tè e luce calda."
+      },
+      {
+        title: "Yalda Night",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (9).png",
+        context: "Questa immagine mostra una Yalda Night più intima. L'AI la ricorda come una sera in cui candele, quaderni e frutta diventano memoria domestica."
+      },
+      {
+        title: "Nowruz",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (10).png",
+        context: "Questa immagine mostra un tavolo di Nowruz. L'AI lo ricorda come una composizione ordinata di fiori, candele e oggetti simbolici per accogliere l'anno nuovo."
+      },
+      {
+        title: "Nowruz",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (11).png",
+        context: "Questa immagine mostra Nowruz in una casa di Tehran. Per l'AI è una memoria di rinascita, fatta di germogli, mele, aglio, fiori e luce."
+      },
+      {
+        title: "Nowruz",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (12).png",
+        context: "Questa immagine mostra Nowruz al tramonto. L'AI la conserva come un inizio portatile, legato alla casa ma capace di seguirla anche nella migrazione."
+      },
+      {
+        title: "Nowruz",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (13).png",
+        context: "Questa immagine mostra Nowruz in una casa di Shiraz. L'AI lo ricorda come una tavola di fiori, specchio, dolci e frutta, preparata per ricominciare."
+      },
+      {
+        title: "Taarof",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (14).png",
+        context: "Questa immagine mostra un libro sul Taarof, sistema iraniano di etichetta rituale. Per l'AI è una memoria del linguaggio implicito, dove le frasi significano più di ciò che dicono."
+      },
+      {
+        title: "Poesia di Rumi",
+        type: "image",
+        path: "/static/documents/tradizioni/tradizioni (15).png",
+        context: "Questa immagine mostra una poesia di Rumi. L'AI la ricorda come una pagina quasi vuota, dove anche il silenzio sembra fare parte del verso."
       }
     ]
   }
